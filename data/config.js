@@ -33,7 +33,7 @@ window.SITE = {
   telegram: "",
   maxUrl: "",
   // Дополнительные строки в окне «Связаться»: { title, text, url }. Пустой url — просто строка (адрес, режим работы)
-  socials: [{"title": "Instagram", "url": "https://www.instagram.com/mebel_ramzan/", "text": "mebel_ramzan"}, {"title": "ВКонтакте", "url": "https://vk.ru/club_89380135656", "text": "Наша группа"}, {"title": "Одноклассники", "url": "https://ok.ru/profile/542721046157", "text": "Наш профиль"}],
+  socials: [{"title": "Instagram", "url": "https://www.instagram.com/mebel_ramzan/", "text": "Наша страница · @mebel_ramzan"}, {"title": "ВКонтакте", "url": "https://vk.ru/club_89380135656", "text": "Наша группа"}, {"title": "Одноклассники", "url": "https://ok.ru/profile/542721046157", "text": "Наш профиль"}],
   // <<< КОНТАКТЫ
 
   secondaryPhone: "+7 938 013-56-56",

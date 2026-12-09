@@ -1003,8 +1003,8 @@
     var genericWa = waHref("Здравствуйте! Хочу подобрать мебель в " + SITE.brand + ".");
     var html = (SITE.socials || []).map(function(s, i) {
       return '<a class="contact-row" href="'+esc(s.url)+'" target="_blank" rel="noopener"><span class="ci ci--social ci--'+['instagram','vk','odnoklassniki'][i]+'">'+icon(['instagram','vk','odnoklassniki'][i])+'</span><span><b>'+esc(s.title)+'</b><small>'+esc(s.text || '')+'</small></span></a>';
-    }).join('') + '<a class="contact-row" href="'+esc(genericWa)+'"><span class="ci ci--wa">'+icon('wa')+'</span><span><b>WhatsApp</b><small>Выбрать один из двух номеров</small></span></a>' +
-      '<a class="contact-row" href="'+SITE.phoneHref+'"><span class="ci ci--call">'+icon('phone')+'</span><span><b>Позвонить</b><small>'+esc(SITE.phone)+' · ещё один номер</small></span></a>';
+    }).join('') + '<a class="contact-row" href="'+esc(genericWa)+'"><span class="ci ci--wa">'+icon('wa')+'</span><span><b>WhatsApp</b><small>Написать нам</small></span></a>' +
+      '<a class="contact-row" href="'+SITE.phoneHref+'"><span class="ci ci--call">'+icon('phone')+'</span><span><b>Позвонить</b><small>Связаться с магазином</small></span></a>';
     $$("[data-contact-list]").forEach(function (el) { el.innerHTML = html; });
     $$("[data-wa]").forEach(function (a) { a.href = genericWa; });
     $$("[data-telegram]").forEach(function (a) { a.href = TG_HREF; });

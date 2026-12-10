@@ -334,6 +334,13 @@
       icon(on ? "check" : "bag") + (square ? "" : "<span>" + (on ? "В корзине" : "В корзину") + "</span>") + "</button>";
   }
 
+  function socialLinksHtml() {
+    var icons = {Instagram: "instagram", "ВКонтакте": "vk", "Одноклассники": "odnoklassniki"};
+    return '<nav class="product-socials" aria-label="Социальные сети магазина">' + (SITE.socials || []).filter(function(s) { return icons[s.title]; }).map(function(s) {
+      return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener" aria-label="'+esc(s.title)+'" title="'+esc(s.title)+'">'+icon(icons[s.title])+'<span>'+esc(s.title === "ВКонтакте" ? "ВК" : s.title === "Одноклассники" ? "ОК" : s.title)+'</span></a>';
+    }).join('') + '</nav>';
+  }
+
   function ctaHtml(p, wide) {
     return '<a class="btn btn--wa" href="' + esc(waHref(message(p))) + '" target="_blank" rel="noopener" data-wa-item="' + p.id + '">' + icon("wa") + "<span>Узнать цену" + (wide ? '<span class="cta-more"> в WhatsApp</span>' : "") + "</span></a>" +
       (wide ? cartBtnHtml(p, true) : "") +
@@ -355,7 +362,7 @@
           '<p class="card-sub">' + subline(p) + "</p>" +
         "</div></div>" +
         (p.types.length > 1 ? optionsHtml(p, "type") : "") + optionsHtml(p, "size") + optionsHtml(p, "color", 6) +
-        '<div class="card-cta">' + ctaHtml(p, false) + cartBtnHtml(p, false) + "</div>" +
+        '<div class="card-cta">' + ctaHtml(p, false) + cartBtnHtml(p, false) + "</div>" + socialLinksHtml() +
       "</div></article>";
   }
 
@@ -701,7 +708,7 @@
             features +
             '<p class="detail-note">' + icon("info") + "<span>Цена зависит от размера, цвета и комплектации. Напишите нам — рассчитаем стоимость и подскажем сроки доставки.</span></p>" +
           "</div>" +
-          '<div class="sheet-foot">' + ctaHtml(p, true) + "</div>" +
+          '<div class="sheet-foot">' + ctaHtml(p, true) + socialLinksHtml() + "</div>" +
         "</div>" +
       "</div>";
   }
